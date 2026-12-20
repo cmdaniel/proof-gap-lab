@@ -1,0 +1,9 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+# The lab's tooling, in Rattle's Rust dialect. It is not the code under test,
+# so it is built unproved.
+rattle_library(
+    name = "proofgap",
+    proved = False,
+    deps = ["@rattle//library/std"],
+)

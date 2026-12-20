@@ -1,0 +1,98 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //generated/compiled/compiler_ceil:compiled_compiler_ceil (1 packages loaded, 0 targets configured)
+Analyzing: target //generated/compiled/compiler_ceil:compiled_compiler_ceil (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //generated/compiled/compiler_ceil:compiled_compiler_ceil (2 packages loaded, 8 targets configured).
+[11 / 17] [Prepa] Checking the contracts of //generated/compiled/compiler_ceil:compiled_compiler_ceil ... (3 actions, 0 running)
+[12 / 17] Checking the theorem of //generated/reference/compiler_ceil:reference_compiler_ceil; 1s processwrapper-sandbox ... (2 actions running)
+[14 / 17] Checking the theorem of //generated/compiled/compiler_ceil:compiled_compiler_ceil; 0s processwrapper-sandbox ... (2 actions running)
+[15 / 17] Checking the theorem of //generated/compiled/compiler_ceil:compiled_compiler_ceil; 2s processwrapper-sandbox
+ERROR: /work/lab/generated/compiled/compiler_ceil/BUILD.bazel:4:15: Checking the theorem of //generated/compiled/compiler_ceil:compiled_compiler_ceil failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _library rule target //generated/compiled/compiler_ceil:compiled_compiler_ceil) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name compiled_compiler_ceil --output bazel-out/k8-fastbuild/bin/generated/compiled/compiler_ceil/compiled_compiler_ceil.theorem ... (remaining 102 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `transfer` has goals that its tactic doesn't prove
+ --> generated/compiled/compiler_ceil/src/lib.rt:9:1
+  |
+9 | pub fn transfer(src: i64, dst: i64, amount: i64) -> (i64, i64, i64)
+  | ^
+      this-call : ThisCall
+      args : { src : ℤ; dst : ℤ; amount : ℤ; }
+      requires : ⟦InDomain src dst amount⟧ where src = args.src, dst = args.dst, amount = args.amount
+      ranges : { src : InRange (int_sort i64) args.src; dst : InRange (int_sort i64) args.dst; amount : InRange (int_sort i64) args.amount; }
+      div_euclid-fee_due : { result : ℤ; ensures : ⟦value : result ≡ specs.int.div_euclid self other; nonzero : ¬ (other ≡ pos 0); fits : $at usize_bits λ bits. specs.int.Fits bits (specs.int.quotient self other)⟧ where self = neg_ℤ (neg_ℤ (args.amount *ℤ (pos 25))), other = pos 10000, result = div_euclid-fee_due.result; range : InRange (int_sort i64) div_euclid-fee_due.result; }
+      if-amount : { is : (pos 0) <ℤ args.amount; }
+      -- no longer known: if-amount
+      after-if-amount : { ok : Bool; branch :
+      | inl way
+        if-amount : { is : (pos 0) <ℤ args.amount; }
+        if-amount-src : { is : (args.amount +ℤ div_euclid-fee_due.result) ≤ℤ args.src; }
+        ok-is : after-if-amount.ok ≡ true
+      | inr way
+        not-then-amount : { branch :
+        | inl way
+          if-amount : { is : args.amount ≤ℤ (pos 0); }
+        | inr way
+          if-amount : { is : (pos 0) <ℤ args.amount; }
+          if-amount-src : { is : args.src <ℤ (args.amount +ℤ div_euclid-fee_due.result); }
+        }
+        ok-is : after-if-amount.ok ≡ false
+      }
+      if-ok : { is : after-if-amount.ok ≡ true; }
+      -- no longer known: if-ok
+      if-ok : { new_src : ℤ; branch :
+      | inl way
+        if-ok : { is : after-if-amount.ok ≡ true; }
+        new_src : { result : ℤ; is : new_src.result ≡ args.src -ℤ (args.amount +ℤ div_euclid-fee_due.result); range : InRange (int_sort i64) new_src.result; }
+        new_src-is : if-ok.new_src ≡ new_src.result
+      | inr way
+        if-ok : { is : after-if-amount.ok ≡ false; }
+        new_src-is : if-ok.new_src ≡ args.src
+      }
+      ranges-if-ok : { new_src : InRange (int_sort i64) if-ok.new_src; }
+      if-ok-2 : { is : after-if-amount.ok ≡ true; }
+      -- no longer known: if-ok-2
+      if-ok-2 : { new_dst : ℤ; branch :
+      | inl way
+        if-ok-2 : { is : after-if-amount.ok ≡ true; }
+        new_dst : { result : ℤ; is : new_dst.result ≡ args.dst +ℤ args.amount; range : InRange (int_sort i64) new_dst.result; }
+        new_dst-is : if-ok-2.new_dst ≡ new_dst.result
+      | inr way
+        if-ok-2 : { is : after-if-amount.ok ≡ false; }
+        new_dst-is : if-ok-2.new_dst ≡ args.dst
+      }
+      ranges-if-ok-2 : { new_dst : InRange (int_sort i64) if-ok-2.new_dst; }
+      if-ok-3 : { fee : ℤ; branch :
+      | inl way
+        if-ok-3 : { is : after-if-amount.ok ≡ true; }
+        fee-is : if-ok-3.fee ≡ div_euclid-fee_due.result
+      | inr way
+        if-ok-3 : { is : after-if-amount.ok ≡ false; }
+        fee-is : if-ok-3.fee ≡ pos 0
+      }
+      ranges-if-ok-3 : { fee : InRange (int_sort i64) if-ok-3.fee; }
+    goal returns, line 18 : ⟦result ≡ reference src dst amount⟧ where src = args.src, dst = args.dst, amount = args.amount, result = { 0 = if-ok.new_src; 1 = if-ok-2.new_dst; 2 = if-ok-3.fee; }
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.compiled_compiler_ceil.contracts.transfer-ensures-as-written {𝓁} record {} known.this-call known.args.src known.args.dst known.args.amount (known.if-ok.new_src, known.if-ok-2.new_dst, known.if-ok-3.fee)`
+      -- at `known.if-ok.new_src` = `RattleIntegers.Integer.pos 0`, `known.if-ok-2.new_dst` = `RattleIntegers.Integer.pos 3`, `known.if-ok-3.fee` = `RattleIntegers.Integer.pos 0`, `known.args.amount` = `RattleIntegers.Integer.pos 2`, `RattleIntegers.Integer.positive_part known.args.amount` = `2`, `RattleIntegers.Integer.ltb_ℤ (RattleIntegers.Integer.pos 0) known.args.amount`
+      -- = `std.Bool.true`, `RattleIntegers.Integer.◌*ℤ◌ known.args.amount (RattleIntegers.Integer.pos 25)` = `RattleIntegers.Integer.pos 50`
+      -- `RattleIntegers.Integer.neg_ℤ (RattleIntegers.Integer.◌*ℤ◌ known.args.amount (RattleIntegers.Integer.pos 25))` = `RattleIntegers.Integer.negsuc 49`
+      -- `RattleIntegers.Integer.floor_div (RattleIntegers.Integer.neg_ℤ (RattleIntegers.Integer.◌*ℤ◌ known.args.amount (RattleIntegers.Integer.pos 25))) 10000` = `RattleIntegers.Integer.negsuc 0`
+      -- `known.args.src` = `RattleIntegers.Integer.pos 2`, `RattleIntegers.Integer.positive_part known.args.src` = `2`, `known.args.dst` = `RattleIntegers.Integer.pos 1`, and 38 more terms
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.compiled_compiler_ceil.crate.needs use transfer-returns-goal
+      pub transfer-returns {𝓁} : transfer-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      transfer-returns known = grind_qf
+
+found 1 error
+INFO: Found 1 target...
+Target //generated/compiled/compiler_ceil:compiled_compiler_ceil failed to build
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 6.623s, Critical Path: 6.29s
+INFO: 16 processes: 2 internal, 14 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully

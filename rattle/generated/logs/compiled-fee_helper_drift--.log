@@ -1,0 +1,38 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //generated/compiled/fee_helper_drift:compiled_fee_helper_drift (1 packages loaded, 0 targets configured)
+Analyzing: target //generated/compiled/fee_helper_drift:compiled_fee_helper_drift (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //generated/compiled/fee_helper_drift:compiled_fee_helper_drift (2 packages loaded, 8 targets configured).
+[11 / 17] [Prepa] Checking the theorem of //generated/reference/fee_helper_drift:reference_fee_helper_drift
+[12 / 17] Checking the contracts of //generated/compiled/fee_helper_drift:compiled_fee_helper_drift; 1s processwrapper-sandbox ... (2 actions running)
+[14 / 17] Checking the theorem of //generated/compiled/fee_helper_drift:compiled_fee_helper_drift; 0s processwrapper-sandbox ... (2 actions running)
+[15 / 17] Checking the theorem of //generated/compiled/fee_helper_drift:compiled_fee_helper_drift; 2s processwrapper-sandbox
+[16 / 17] Checking the typing of //generated/compiled/fee_helper_drift:compiled_fee_helper_drift; 0s processwrapper-sandbox
+INFO: Found 1 target...
+Target //generated/compiled/fee_helper_drift:compiled_fee_helper_drift up-to-date:
+  bazel-bin/external/rattle+/library/core/core.rtb
+  bazel-bin/generated/reference/fee_helper_drift/reference_fee_helper_drift.rtb
+  bazel-bin/generated/compiled/fee_helper_drift/compiled_fee_helper_drift.rtb
+  bazel-bin/external/rattle+/library/core/core.rts
+  bazel-bin/generated/reference/fee_helper_drift/reference_fee_helper_drift.rts
+  bazel-bin/generated/compiled/fee_helper_drift/compiled_fee_helper_drift.rts
+  bazel-bin/external/rattle+/library/core/core.rtg
+  bazel-bin/generated/reference/fee_helper_drift/reference_fee_helper_drift.rtg
+  bazel-bin/generated/compiled/fee_helper_drift/compiled_fee_helper_drift.rtg
+  bazel-bin/external/rattle+/library/core/core.rto
+  bazel-bin/generated/reference/fee_helper_drift/reference_fee_helper_drift.rto
+  bazel-bin/generated/compiled/fee_helper_drift/compiled_fee_helper_drift.rto
+  bazel-bin/generated/compiled/fee_helper_drift/compiled_fee_helper_drift.rti
+  bazel-bin/generated/compiled/fee_helper_drift/compiled_fee_helper_drift.rtc
+  bazel-bin/external/rattle+/library/core/core.tests.theorem
+  bazel-bin/external/rattle+/library/core/core.typing
+  bazel-bin/generated/reference/fee_helper_drift/reference_fee_helper_drift.tests.theorem
+  bazel-bin/generated/reference/fee_helper_drift/reference_fee_helper_drift.typing
+  bazel-bin/generated/compiled/fee_helper_drift/compiled_fee_helper_drift.tests.theorem
+  bazel-bin/generated/compiled/fee_helper_drift/compiled_fee_helper_drift.typing
+[17 / 17] no actions running
+INFO: Elapsed time: 8.188s, Critical Path: 7.83s
+INFO: 17 processes: 1 internal, 16 processwrapper-sandbox.
+INFO: Build completed successfully, 17 total actions

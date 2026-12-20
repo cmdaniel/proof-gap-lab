@@ -1,0 +1,10 @@
+src/Reference.antt:5:26: warning: 12 names that this file's `use` lines bring in are used by nothing in it: `suc`, `zero`, `ℕ` and 9 more: take them off those lines (`antt check src/Reference.antt` says where)
+src/Reference.antt: 7 declaration(s) admitted, 0 rejected, 0 with holes
+src/Lib.antt:15:38: NoProofFound: in `conservation`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `new_src src dst amount +ℤ new_dst src dst amount +ℤ fee src dst amount ≡ src +ℤ dst`
+  at `new_src src dst amount +ℤ new_dst src dst amount +ℤ fee src dst amount` = `pos 10`, `src +ℤ dst` = `pos 9`, `src` = `pos 5`, `dst` = `pos 4`, `amount` = `pos 2`, `positive_part amount`
+  = `2`, `ltb_ℤ (pos 0) amount` = `true`, `amount *ℤ pos 25` = `pos 50`, `neg_ℤ (amount *ℤ pos 25)` = `negsuc 49`, `floor_div (neg_ℤ (amount *ℤ pos 25)) 10000` = `negsuc 0`, `fee_due src dst amount` = `pos 1`, `amount +ℤ fee_due src dst amount` = `pos 3`, and 20 more terms
+  (to paste this, add: from RattleIntegers.Integer use positive_part)
+src/Lib.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+antt-project.json: library `proof`: 2 module(s) (1 with errors), 7 declaration(s) admitted, 1 not, with 12 module(s) of its dependencies (12 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 74 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 2 module(s), 1 with errors, 7 declaration(s) admitted, 1 not, in 1.34 s

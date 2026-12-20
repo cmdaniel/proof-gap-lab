@@ -1,0 +1,10 @@
+"""proof-gap lab, Rattle edition. Builds with the Rattle toolchain in the Docker image (see README.md)."""
+
+module(name = "proofgap_rattle")
+
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    # The image keeps a bootstrapped Rattle here; .bazelrc reads the same folder.
+    path = "/opt/rattle/rattle",
+)

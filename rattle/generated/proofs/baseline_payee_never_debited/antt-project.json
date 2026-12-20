@@ -1,0 +1,1 @@
+{"name": "proof", "mounts": {"std": "/opt/rattle/antt/lib", "native": "/opt/rattle/antt/lib/native", "RattleIntegers": "/opt/rattle/rattle/logic/semantics/integers"}, "native-extensions": ["nat"]}

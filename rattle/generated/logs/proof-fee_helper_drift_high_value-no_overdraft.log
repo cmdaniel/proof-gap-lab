@@ -1,0 +1,11 @@
+src/Reference.antt:5:26: warning: 12 names that this file's `use` lines bring in are used by nothing in it: `suc`, `zero`, `ℕ` and 9 more: take them off those lines (`antt check src/Reference.antt` says where)
+src/Reference.antt: 8 declaration(s) admitted, 0 rejected, 0 with holes
+src/Lib.antt:15:38: NoProofFound: in `no_overdraft`: change the statement, or bring in a hypothesis that rules out the values shown — `grind`: the goal does not follow.
+  The hypotheses hold, and the goal fails, where it asks for `0 + negative_part (new_src src dst amount) ≤ positive_part (new_src src dst amount) + 0`, at `negative_part (new_src src dst amount)`
+  = `1`, `positive_part (new_src src dst amount)` = `0`, `src` = `pos 100250001`, `amount` = `pos 100000001`, `positive_part amount` = `100000001`, `ltb_ℤ (pos 0) amount` = `true`, `leb_ℤ (pos 100000000) amount` = `true`, `amount *ℤ pos 25` = `pos 2500000025`, `floor_div (amount *ℤ pos 25) 10000` = `pos 250000`, `neg_ℤ (amount *ℤ pos 25)` = `negsuc 2500000024`,
+    `floor_div (neg_ℤ (amount *ℤ pos 25)) 10000` = `negsuc 250000`, `neg_ℤ (floor_div (neg_ℤ (amount *ℤ pos 25)) 10000)` = `pos 250001`, and 30 more terms
+  long terms are shown computed here, as a hole's goal is
+  (to paste this, add: from Prim.Native.Nat use ◌+◌, ◌≤◌; from RattleIntegers.Integer use negative_part, positive_part)
+src/Lib.antt: 0 declaration(s) admitted, 1 rejected, 0 with holes
+antt-project.json: library `proof`: 2 module(s) (1 with errors), 8 declaration(s) admitted, 1 not, with 12 module(s) of its dependencies (12 elaborated); native code enabled (nat: "native-extensions" in the project file): it answered in the checks of 75 kernel item(s) of this library or of what it reaches
+antt-project.json: 1 library checked together: 2 module(s), 1 with errors, 8 declaration(s) admitted, 1 not, in 1.35 s

@@ -1,0 +1,12 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "experiment",
+    o3 = True,
+    proved = False,
+    deps = [
+        "//generated/variants",
+        "//lab:proofgap",
+        "@rattle//library/std",
+    ],
+)

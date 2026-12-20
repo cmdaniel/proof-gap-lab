@@ -1,0 +1,32 @@
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //generated/compiled/baseline:compiled_baseline (1 packages loaded, 0 targets configured)
+Analyzing: target //generated/compiled/baseline:compiled_baseline (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //generated/compiled/baseline:compiled_baseline (2 packages loaded, 8 targets configured).
+INFO: Found 1 target...
+Target //generated/compiled/baseline:compiled_baseline up-to-date:
+  bazel-bin/external/rattle+/library/core/core.rtb
+  bazel-bin/generated/reference/baseline/reference_baseline.rtb
+  bazel-bin/generated/compiled/baseline/compiled_baseline.rtb
+  bazel-bin/external/rattle+/library/core/core.rts
+  bazel-bin/generated/reference/baseline/reference_baseline.rts
+  bazel-bin/generated/compiled/baseline/compiled_baseline.rts
+  bazel-bin/external/rattle+/library/core/core.rtg
+  bazel-bin/generated/reference/baseline/reference_baseline.rtg
+  bazel-bin/generated/compiled/baseline/compiled_baseline.rtg
+  bazel-bin/external/rattle+/library/core/core.rto
+  bazel-bin/generated/reference/baseline/reference_baseline.rto
+  bazel-bin/generated/compiled/baseline/compiled_baseline.rto
+  bazel-bin/generated/compiled/baseline/compiled_baseline.rti
+  bazel-bin/generated/compiled/baseline/compiled_baseline.rtc
+  bazel-bin/external/rattle+/library/core/core.tests.theorem
+  bazel-bin/external/rattle+/library/core/core.typing
+  bazel-bin/generated/reference/baseline/reference_baseline.tests.theorem
+  bazel-bin/generated/reference/baseline/reference_baseline.typing
+  bazel-bin/generated/compiled/baseline/compiled_baseline.tests.theorem
+  bazel-bin/generated/compiled/baseline/compiled_baseline.typing
+INFO: Elapsed time: 0.777s, Critical Path: 0.02s
+INFO: 1 process: 16 action cache hit, 1 internal.
+INFO: Build completed successfully, 1 total action

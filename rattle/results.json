@@ -1,0 +1,99 @@
+{
+  "language": "rattle",
+  "versions": {"rattle": "Rattle 3237c1496bb7", "antt": "AnTT (same commit)", "property_testing": "splitmix64 + shrinking (random.rs)"},
+  "machine": "Linux x86_64 in Docker (x86 emulated on an Apple M4 Max), 16 CPUs",
+  "order": ["baseline (compiled)", "fee not debited", "fee helper drift", "fee helper drift, ≥ £1m only", "fee paid to payee", "compiler: associativity", "compiler: ceil template", "legacy service", "legacy: strict check"],
+  "variants": {
+    "baseline (compiled)": {
+      "layer": "-",
+      "tiers": {
+        "unit": {"status": "missed", "detail": "5/5 passed", "witness": null, "seconds": 0.0005775},
+        "property": {"status": "missed", "detail": "1000 random inputs, all promises held", "witness": null, "seconds": 0.001385583},
+        "proof": {"status": "missed", "detail": "all 5 promises proved by AnTT for every input in the domain", "witness": null, "seconds": 6.4},
+        "conformance": {"status": "missed", "detail": "10 boundary + 1000 random inputs agreed", "witness": null, "seconds": 0.008913709},
+        "compiled proof": {"status": "missed", "detail": "Rattle proved the compiled code equal to the proved semantics for every input in the domain, down to its x86 model", "witness": null, "seconds": 1.78}
+      }
+    },
+    "fee not debited": {
+      "layer": "source",
+      "tiers": {
+        "unit": {"status": "caught", "detail": "2/5 failed; e.g. transfer(50000, 0, 10000) = (40000, 10000, 25), expected (39975, 10000, 25)", "witness": {"src": 50000, "dst": 0, "amount": 10000}, "seconds": 0.000275209},
+        "property": {"status": "caught", "detail": "broke conservation at {src=2, dst=0, amount=1}", "witness": {"src": 2, "dst": 0, "amount": 1}, "seconds": 0.000503042},
+        "proof": {"status": "caught", "detail": "conservation refuted, counterexample {src=5, dst=4, amount=2}", "witness": {"src": 5, "dst": 4, "amount": 2}, "seconds": 6.7},
+        "conformance": {"status": "missed", "detail": "10 boundary + 1000 random inputs agreed", "witness": null, "seconds": 0.005549209},
+        "compiled proof": {"status": "missed", "detail": "Rattle proved the compiled code equal to the proved semantics for every input in the domain, down to its x86 model", "witness": null, "seconds": 9.53}
+      }
+    },
+    "fee helper drift": {
+      "layer": "source",
+      "tiers": {
+        "unit": {"status": "missed", "detail": "5/5 passed", "witness": null, "seconds": 0.00001725},
+        "property": {"status": "missed", "detail": "1000 random inputs, all promises held", "witness": null, "seconds": 0.000475709},
+        "proof": {"status": "caught", "detail": "no_overdraft refuted, counterexample {src=402, dst=0, amount=401}", "witness": {"src": 402, "dst": 0, "amount": 401}, "seconds": 6.470000000000001},
+        "conformance": {"status": "missed", "detail": "10 boundary + 1000 random inputs agreed", "witness": null, "seconds": 0.007905958},
+        "compiled proof": {"status": "missed", "detail": "Rattle proved the compiled code equal to the proved semantics for every input in the domain, down to its x86 model", "witness": null, "seconds": 8.99}
+      }
+    },
+    "fee helper drift, ≥ £1m only": {
+      "layer": "source",
+      "tiers": {
+        "unit": {"status": "missed", "detail": "5/5 passed", "witness": null, "seconds": 0.000022542},
+        "property": {"status": "missed", "detail": "1000 random inputs, all promises held", "witness": null, "seconds": 0.000415375},
+        "proof": {"status": "caught", "detail": "no_overdraft refuted, counterexample {src=100250001, dst=0, amount=100000001}", "witness": {"src": 100250001, "dst": 0, "amount": 100000001}, "seconds": 6.51},
+        "conformance": {"status": "missed", "detail": "10 boundary + 1000 random inputs agreed", "witness": null, "seconds": 0.009255208},
+        "compiled proof": {"status": "missed", "detail": "Rattle proved the compiled code equal to the proved semantics for every input in the domain, down to its x86 model", "witness": null, "seconds": 9.08}
+      }
+    },
+    "fee paid to payee": {
+      "layer": "source",
+      "tiers": {
+        "unit": {"status": "caught", "detail": "2/5 failed; e.g. transfer(50000, 0, 10000) = (39975, 10025, 0), expected (39975, 10000, 25)", "witness": {"src": 50000, "dst": 0, "amount": 10000}, "seconds": 0.000018334},
+        "property": {"status": "missed", "detail": "1000 random inputs, all promises held", "witness": null, "seconds": 0.00041475},
+        "proof": {"status": "missed", "detail": "all 5 promises proved by AnTT for every input in the domain", "witness": null, "seconds": 6.41},
+        "conformance": {"status": "missed", "detail": "10 boundary + 1000 random inputs agreed", "witness": null, "seconds": 0.005447667},
+        "compiled proof": {"status": "missed", "detail": "Rattle proved the compiled code equal to the proved semantics for every input in the domain, down to its x86 model", "witness": null, "seconds": 8.97}
+      }
+    },
+    "compiler: associativity": {
+      "layer": "compiler",
+      "tiers": {
+        "unit": {"status": "caught", "detail": "2/5 failed; e.g. transfer(50000, 0, 10000) = (40025, 10000, 25), expected (39975, 10000, 25)", "witness": {"src": 50000, "dst": 0, "amount": 10000}, "seconds": 0.000010208},
+        "property": {"status": "caught", "detail": "broke conservation at {src=2, dst=0, amount=1}", "witness": {"src": 2, "dst": 0, "amount": 1}, "seconds": 0.000059},
+        "proof": {"status": "missed", "detail": "all 5 promises proved by AnTT for every input in the domain", "witness": null, "seconds": 6.36},
+        "conformance": {"status": "caught", "detail": "enumerated boundary input {src=2, dst=0, amount=1}: executable (2, 1, 1) != proved semantics (0, 1, 1)", "witness": {"src": 2, "dst": 0, "amount": 1}, "seconds": 0.006148583},
+        "compiled proof": {"status": "caught", "detail": "Rattle refused the build: goal returns, line 18 : ⟦result ≡ reference src dst amount⟧ does not follow, counterexample {src=6, dst=3, amount=2}: executable (5, 5, 1) != proved semantics (3, 5, 1)", "witness": {"src": 6, "dst": 3, "amount": 2}, "seconds": 4.07}
+      }
+    },
+    "compiler: ceil template": {
+      "layer": "compiler",
+      "tiers": {
+        "unit": {"status": "caught", "detail": "1/5 failed; e.g. transfer(5000, 1000, 1000) = (3998, 2000, 2), expected (3997, 2000, 3)", "witness": {"src": 5000, "dst": 1000, "amount": 1000}, "seconds": 0.000016083},
+        "property": {"status": "missed", "detail": "1000 random inputs, all promises held", "witness": null, "seconds": 0.000533791},
+        "proof": {"status": "missed", "detail": "all 5 promises proved by AnTT for every input in the domain", "witness": null, "seconds": 6.31},
+        "conformance": {"status": "caught", "detail": "enumerated boundary input {src=2, dst=0, amount=1}: executable (1, 1, 0) != proved semantics (0, 1, 1)", "witness": {"src": 2, "dst": 0, "amount": 1}, "seconds": 0.005143625},
+        "compiled proof": {"status": "caught", "detail": "Rattle refused the build: goal returns, line 18 : ⟦result ≡ reference src dst amount⟧ does not follow, counterexample {src=2, dst=1, amount=2}: executable (0, 3, 0) != proved semantics (2, 1, 0)", "witness": {"src": 2, "dst": 1, "amount": 2}, "seconds": 7.5}
+      }
+    },
+    "legacy service": {
+      "layer": "legacy",
+      "tiers": {
+        "unit": {"status": "missed", "detail": "5/5 passed", "witness": null, "seconds": 0.000197375},
+        "property": {"status": "missed", "detail": "1000 random inputs, all promises held", "witness": null, "seconds": 0.000431208},
+        "proof": {"status": "n/a", "detail": "not written in the proof language; nothing to prove", "witness": null, "seconds": 0},
+        "conformance": {"status": "missed", "detail": "10 boundary + 1000 random inputs agreed", "witness": null, "seconds": 0.005239666},
+        "compiled proof": {"status": "n/a", "detail": "not compiled from the DSL; Rust-dialect code states no contract", "witness": null, "seconds": 0}
+      }
+    },
+    "legacy: strict check": {
+      "layer": "legacy",
+      "tiers": {
+        "unit": {"status": "missed", "detail": "5/5 passed", "witness": null, "seconds": 0.000001541},
+        "property": {"status": "missed", "detail": "1000 random inputs, all promises held", "witness": null, "seconds": 0.000435375},
+        "proof": {"status": "n/a", "detail": "not written in the proof language; nothing to prove", "witness": null, "seconds": 0},
+        "conformance": {"status": "caught", "detail": "enumerated boundary input {src=2, dst=0, amount=1}: executable (2, 0, 0) != proved semantics (0, 1, 1)", "witness": {"src": 2, "dst": 0, "amount": 1}, "seconds": 0.004913541},
+        "compiled proof": {"status": "n/a", "detail": "not compiled from the DSL; Rust-dialect code states no contract", "witness": null, "seconds": 0}
+      }
+    }
+  },
+  "total_seconds": 0.068235834
+}
